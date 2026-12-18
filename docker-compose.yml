@@ -1,5 +1,3 @@
-version: '3.4'
-
 services:
   tiendaservicios.api.autor:
     image: ${DOCKER_REGISTRY-}tiendaserviciosapiautor
@@ -24,10 +22,13 @@ services:
       context: .
       dockerfile: TiendaServicios.Api.Gateway/Dockerfile
 
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
 networks:
   default:
-    external:
-      name: microservicenet
-
-
-
+    name: microservicenet
+    external: true
