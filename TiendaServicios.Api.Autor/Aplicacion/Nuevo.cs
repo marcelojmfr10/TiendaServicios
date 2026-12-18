@@ -12,7 +12,7 @@ namespace TiendaServicios.Api.Autor.Aplicacion
 {
     public class Nuevo
     {
-        public class Ejecuta : IRequest
+        public class Ejecuta : IRequest<Unit>
         {
             public string Nombre { get; set; }
             public string Apellido { get; set; }
@@ -28,7 +28,7 @@ namespace TiendaServicios.Api.Autor.Aplicacion
             }
         }
 
-        public class Manejador : IRequestHandler<Ejecuta>
+        public class Manejador : IRequestHandler<Ejecuta, Unit>
         {
             private readonly ContextoAutor context;
             public Manejador(ContextoAutor _context)

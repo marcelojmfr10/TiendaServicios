@@ -14,7 +14,7 @@ namespace TiendaServicios.Api.Libro.Aplicacion
 {
     public class Nuevo
     {
-        public class Ejecuta : IRequest
+        public class Ejecuta : IRequest<Unit>
         {
             public string Titulo { get; set; }
             public DateTime? FechaPublicacion { get; set; }
@@ -31,7 +31,7 @@ namespace TiendaServicios.Api.Libro.Aplicacion
             }
         }
 
-        public class Manejador : IRequestHandler<Ejecuta>
+        public class Manejador : IRequestHandler<Ejecuta, Unit>
         {
             private readonly ContextoLibreria context;
             private readonly IRabbitEventBus _eventBus;

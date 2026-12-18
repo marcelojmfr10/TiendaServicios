@@ -1,4 +1,5 @@
 using AutoMapper;
+using FluentValidation;
 using FluentValidation.AspNetCore;
 using MediatR;
 using Microsoft.AspNetCore.Builder;
@@ -48,16 +49,18 @@ namespace TiendaServicios.Api.Autor
 
             services.AddTransient<IEventoManejador<EmailEventoQueue>, EmailEventoManejador>();
 
-            services.AddControllers().AddFluentValidation(cfg => cfg.RegisterValidatorsFromAssemblyContaining<Nuevo>());
+            services.AddControllers();
+            services.AddFluentValidationAutoValidation();
+            services.AddValidatorsFromAssemblyContaining<Nuevo>();
 
             services.AddDbContext<ContextoAutor>(options =>
             {
                 options.UseNpgsql(Configuration.GetConnectionString("ConexionDataBase"));
             });
 
-            services.AddMediatR(typeof(Nuevo.Manejador).Assembly);
+            services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Nuevo.Manejador).Assembly));
 
-            services.AddAutoMapper(typeof(Consulta.Manejador));
+            services.AddAutoMapper(cfg => { }, typeof(Consulta.Manejador));
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.

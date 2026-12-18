@@ -1,4 +1,5 @@
 using AutoMapper;
+using FluentValidation;
 using FluentValidation.AspNetCore;
 using MediatR;
 using Microsoft.AspNetCore.Builder;
@@ -39,15 +40,17 @@ namespace TiendaServicios.Api.Libro
                 return new RabbitEventBus(sp.GetService<IMediator>(), scopeFactory);
             });
 
-            services.AddControllers().AddFluentValidation(cfg => cfg.RegisterValidatorsFromAssemblyContaining<Nuevo>());
+            services.AddControllers();
+            services.AddFluentValidationAutoValidation();
+            services.AddValidatorsFromAssemblyContaining<Nuevo>();
 
             services.AddDbContext<ContextoLibreria>(opt =>
             {
                 opt.UseSqlServer(Configuration.GetConnectionString("ConexionDB"));
             });
 
-            services.AddMediatR(typeof(Nuevo.Manejador).Assembly);
-            services.AddAutoMapper(typeof(Consulta.Ejecuta));
+            services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Nuevo.Manejador).Assembly));
+            services.AddAutoMapper(cfg => { }, typeof(Consulta.Ejecuta));
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
