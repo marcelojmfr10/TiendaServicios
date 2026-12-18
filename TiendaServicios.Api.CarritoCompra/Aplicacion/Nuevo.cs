@@ -11,13 +11,13 @@ namespace TiendaServicios.Api.CarritoCompra.Aplicacion
 {
     public class Nuevo
     {
-        public class Ejecuta : IRequest
+        public class Ejecuta : IRequest<Unit>
         {
             public DateTime FechaCreacionSesion { get; set; }
             public List<string> ListaProductos { get; set; }
         }
 
-        public class Manejador : IRequestHandler<Ejecuta>
+        public class Manejador : IRequestHandler<Ejecuta, Unit>
         {
             public CarritoContexto contexto { get; set; }
             public Manejador(CarritoContexto _context)

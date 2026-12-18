@@ -38,7 +38,7 @@ namespace TiendaServicios.Api.CarritoCompra
                 options.UseMySQL(Configuration.GetConnectionString("ConexionDatabase"));
             });
 
-            services.AddMediatR(typeof(Nuevo.Manejador).Assembly);
+            services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Nuevo.Manejador).Assembly));
             // HttpClient
             services.AddHttpClient("Libros", config =>
              {

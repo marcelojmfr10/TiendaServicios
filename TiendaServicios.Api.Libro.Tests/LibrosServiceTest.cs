@@ -55,7 +55,7 @@ namespace TiendaServicios.Api.Libro.Tests
         }
 
         [Fact]
-        public async void GetLibroPorId()
+        public async Task GetLibroPorId()
         {
             var mockContexto = CrearContexto();
 
@@ -77,9 +77,9 @@ namespace TiendaServicios.Api.Libro.Tests
         }
 
         [Fact]
-        public async void GetLibros()
+        public async Task GetLibros()
         {
-            System.Diagnostics.Debugger.Launch();
+            
 
             // que método dentro de mi microservice libro se está encargando de realizar la consulta de libros de la base de datos
             // 1. emular a la instancia de entity framework core
@@ -106,11 +106,11 @@ namespace TiendaServicios.Api.Libro.Tests
         }
 
         [Fact]
-        public async void GuardarLibro()
+        public async Task GuardarLibro()
         {
             // Este test es para unit text libro
             // prueba de push en git
-            //System.Diagnostics.Debugger.Launch();
+            //
             var options = new DbContextOptionsBuilder<ContextoLibreria>().UseInMemoryDatabase(databaseName: "BaseDatosLibro").Options;
 
             var contexto = new ContextoLibreria(options);

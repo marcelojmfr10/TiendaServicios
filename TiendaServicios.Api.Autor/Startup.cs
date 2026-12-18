@@ -1,4 +1,5 @@
 using AutoMapper;
+using FluentValidation;
 using FluentValidation.AspNetCore;
 using MediatR;
 using Microsoft.AspNetCore.Builder;
@@ -16,8 +17,7 @@ using System.Threading.Tasks;
 using TiendaServicios.Api.Autor.Aplicacion;
 using TiendaServicios.Api.Autor.ManejadorRabbit;
 using TiendaServicios.Api.Autor.Persistencia;
-using TiendaServicios.Mensajeria.Email.SendGridLibreria.Implement;
-using TiendaServicios.Mensajeria.Email.SendGridLibreria.Interface;
+using TiendaServicios.Mensajeria.Email.Smtp;
 using TiendaServicios.RabbitMQ.Bus.BusRabbit;
 using TiendaServicios.RabbitMQ.Bus.EventoQueue;
 using TiendaServicios.RabbitMQ.Bus.Implement;
@@ -44,20 +44,23 @@ namespace TiendaServicios.Api.Autor
 
             services.AddTransient<EmailEventoManejador>();
 
-            services.AddSingleton<ISendGridEnviar, SendGridEnviar>();
+            services.Configure<SmtpOptions>(Configuration.GetSection("Smtp"));
+            services.AddSingleton<IEmailEnviar, SmtpEmailEnviar>();
 
             services.AddTransient<IEventoManejador<EmailEventoQueue>, EmailEventoManejador>();
 
-            services.AddControllers().AddFluentValidation(cfg => cfg.RegisterValidatorsFromAssemblyContaining<Nuevo>());
+            services.AddControllers();
+            services.AddFluentValidationAutoValidation();
+            services.AddValidatorsFromAssemblyContaining<Nuevo>();
 
             services.AddDbContext<ContextoAutor>(options =>
             {
                 options.UseNpgsql(Configuration.GetConnectionString("ConexionDataBase"));
             });
 
-            services.AddMediatR(typeof(Nuevo.Manejador).Assembly);
+            services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Nuevo.Manejador).Assembly));
 
-            services.AddAutoMapper(typeof(Consulta.Manejador));
+            services.AddAutoMapper(cfg => { }, typeof(Consulta.Manejador));
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
