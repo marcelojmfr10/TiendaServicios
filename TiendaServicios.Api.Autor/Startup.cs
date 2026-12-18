@@ -17,8 +17,7 @@ using System.Threading.Tasks;
 using TiendaServicios.Api.Autor.Aplicacion;
 using TiendaServicios.Api.Autor.ManejadorRabbit;
 using TiendaServicios.Api.Autor.Persistencia;
-using TiendaServicios.Mensajeria.Email.SendGridLibreria.Implement;
-using TiendaServicios.Mensajeria.Email.SendGridLibreria.Interface;
+using TiendaServicios.Mensajeria.Email.Smtp;
 using TiendaServicios.RabbitMQ.Bus.BusRabbit;
 using TiendaServicios.RabbitMQ.Bus.EventoQueue;
 using TiendaServicios.RabbitMQ.Bus.Implement;
@@ -45,7 +44,8 @@ namespace TiendaServicios.Api.Autor
 
             services.AddTransient<EmailEventoManejador>();
 
-            services.AddSingleton<ISendGridEnviar, SendGridEnviar>();
+            services.Configure<SmtpOptions>(Configuration.GetSection("Smtp"));
+            services.AddSingleton<IEmailEnviar, SmtpEmailEnviar>();
 
             services.AddTransient<IEventoManejador<EmailEventoQueue>, EmailEventoManejador>();
 
