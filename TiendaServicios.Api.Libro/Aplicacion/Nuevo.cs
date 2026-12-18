@@ -7,6 +7,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using TiendaServicios.Api.Libro.Modelo;
 using TiendaServicios.Api.Libro.Persistencia;
+using TiendaServicios.RabbitMQ.Bus.BusRabbit;
+using TiendaServicios.RabbitMQ.Bus.EventoQueue;
 
 namespace TiendaServicios.Api.Libro.Aplicacion
 {
@@ -32,9 +34,11 @@ namespace TiendaServicios.Api.Libro.Aplicacion
         public class Manejador : IRequestHandler<Ejecuta>
         {
             private readonly ContextoLibreria context;
-            public Manejador(ContextoLibreria _context)
+            private readonly IRabbitEventBus _eventBus;
+            public Manejador(ContextoLibreria _context, IRabbitEventBus eventBus)
             {
                 this.context = _context;
+                _eventBus = eventBus;
             }
 
             public async Task<Unit> Handle(Ejecuta request, CancellationToken cancellationToken)
@@ -49,6 +53,8 @@ namespace TiendaServicios.Api.Libro.Aplicacion
 
                 context.LibreriaMaterial.Add(libro);
                 var resultado = await context.SaveChangesAsync();
+
+                _eventBus.Publish(new EmailEventoQueue("marcelofuentes_10@hotmail.com", request.Titulo,"Este contenido es un ejemplo"));
 
                 if (resultado > 0)
                 {
